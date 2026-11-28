@@ -1,0 +1,6 @@
+allowBuilds:
+  keccak: false
+  secp256k1: false
+peerDependencyRules:
+  allowedVersions:
+    "@fhevm/solidity": "0.13.4"

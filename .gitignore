@@ -1,0 +1,19 @@
+# secrets
+.deployer.env
+.env
+*.env.local
+
+# dependencies and build output
+node_modules/
+dist/
+artifacts/
+cache/
+types/
+coverage/
+coverage.json
+contracts/deployments/localhost/
+contracts/deployments/hardhat/
+
+# local run output
+web/screenshots/
+web/e2e-report-31337.json
