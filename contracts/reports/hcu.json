@@ -1,0 +1,67 @@
+{
+  "join.transferAndCall": {
+    "globalHCU": 1689192,
+    "maxHCUDepth": 738000,
+    "gasUsed": "2134422"
+  },
+  "join.transferAndCall.fills+paymentCheck": {
+    "globalHCU": 1714128,
+    "maxHCUDepth": 738000,
+    "gasUsed": "2226827"
+  },
+  "finalizePayment.true.roll2x1": {
+    "globalHCU": 642064,
+    "maxHCUDepth": 321032,
+    "gasUsed": "1011544"
+  },
+  "finalizePayment.false.refund3": {
+    "globalHCU": 1758096,
+    "maxHCUDepth": 803000,
+    "gasUsed": "2028088"
+  },
+  "join.operator.fills+paymentCheck": {
+    "globalHCU": 856064,
+    "maxHCUDepth": 369032,
+    "gasUsed": "1220215"
+  },
+  "start.roll6x5": {
+    "globalHCU": 9630960,
+    "maxHCUDepth": 321032,
+    "gasUsed": "9958339"
+  },
+  "challenge.6x5.verdict.wild": {
+    "globalHCU": 2319024,
+    "maxHCUDepth": 250364,
+    "gasUsed": "4028452"
+  },
+  "resolve.reroll29": {
+    "globalHCU": 9309928,
+    "maxHCUDepth": 321032,
+    "gasUsed": "9205719"
+  },
+  "start.roll2x2": {
+    "globalHCU": 1284128,
+    "maxHCUDepth": 321032,
+    "gasUsed": "1445910"
+  },
+  "bid": {
+    "globalHCU": 0,
+    "maxHCUDepth": 0,
+    "gasUsed": "42033"
+  },
+  "challenge.2x2.verdict.wild": {
+    "globalHCU": 428292,
+    "maxHCUDepth": 214264,
+    "gasUsed": "868576"
+  },
+  "resolve.reroll3": {
+    "globalHCU": 963096,
+    "maxHCUDepth": 321032,
+    "gasUsed": "1271414"
+  },
+  "challenge.2x2.count.noWild": {
+    "globalHCU": 311028,
+    "maxHCUDepth": 145932,
+    "gasUsed": "616696"
+  }
+}
