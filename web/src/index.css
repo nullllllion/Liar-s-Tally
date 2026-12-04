@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/*
+ * Liar's Tally design tokens. Direction: "Cozy tabletop" (see web/DESIGN-SYSTEM.md).
+ * Every text/background pair meets WCAG AA contrast.
+ */
+@theme {
+  --color-bg: #0f1411;
+  --color-surface: #18211c;
+  --color-surface-2: #212c26;
+  --color-line: #33433b; /* decorative dividers only */
+  --color-edge: #66796e; /* outlines that identify a control, 3:1 or better */
+  --color-ink: #f4f1e8;
+  --color-muted: #b4c0b6;
+  --color-accent: #ffc93c; /* the one primary action */
+  --color-accent-ink: #2a1e00;
+  --color-ok: #6fe0a8;
+  --color-bad: #ff7b6b;
+  --color-bad-ink: #2b0a05;
+  --color-info: #7cc8ff;
+  --color-felt: #1d5a44;
+
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fredoka Variable", "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: 14 caption, 16 body, 20 title, 28 heading, 40 display, 64 hero. */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1;
+}
+
+:root {
+  /* Player colours, by seat. Same in the 3D tags and the 2D interface. Declared here, not in @theme,
+     because they are only read through var() and Tailwind drops theme variables no utility uses. */
+  --color-p1: #ff9a6b;
+  --color-p2: #5cc8ff;
+  --color-p3: #c3a2ff;
+  --color-p4: #6fe0a8;
+  --color-p5: #ffd25c;
+  --color-p6: #ff8cc6;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 50% -12%, #1d3a2e 0%, transparent 62%),
+    var(--color-bg);
+}
+
+a {
+  color: var(--color-info);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .felt {
+    background: radial-gradient(ellipse at center, #22684f 0%, var(--color-felt) 55%, #123d2e 100%);
+    border: 1px solid #2a6b55;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Buttons: one primary per screen, ghost for secondary, danger for "Call liar". Touch targets 44 px. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:not(:disabled):hover {
+    background: #ffd668;
+  }
+  .btn-danger {
+    background: var(--color-bad);
+    color: var(--color-bad-ink);
+  }
+  .btn-danger:not(:disabled):hover {
+    background: #ff9284;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--color-edge);
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+  .btn-ghost:not(:disabled):hover {
+    border-color: var(--color-muted);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .btn-ghost:not(:disabled):active {
+    box-shadow: none;
+  }
+  .btn-lg {
+    min-height: 56px;
+    padding: 0.8rem 2rem;
+    font-size: 1.375rem;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: 1.5px solid var(--color-edge);
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  /* Small uppercase label above a big value, e.g. "ADA BIDS". */
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+}
+
+/* ── feedback ─────────────────────────────────────────────────────────────── */
+
+@keyframes roll {
+  0% { transform: rotate(0deg) scale(0.9); }
+  30% { transform: rotate(-14deg) scale(1.04); }
+  60% { transform: rotate(10deg) scale(0.98); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.die-roll {
+  animation: roll 0.6s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.75); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop {
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+}
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+.cup-shake {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes glow-ok {
+  from { box-shadow: 0 0 0 0 rgba(111, 224, 168, 0.6); }
+  to { box-shadow: 0 0 0 16px rgba(111, 224, 168, 0); }
+}
+@keyframes glow-bad {
+  from { box-shadow: 0 0 0 0 rgba(255, 123, 107, 0.6); }
+  to { box-shadow: 0 0 0 16px rgba(255, 123, 107, 0); }
+}
+.glow-ok {
+  animation: glow-ok 0.8s ease-out 3;
+}
+.glow-bad {
+  animation: glow-bad 0.8s ease-out 3;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(255, 201, 60, 0); }
+}
+.turn-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.reveal-in {
+  animation: reveal-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .die-roll,
+  .pop,
+  .shake,
+  .cup-shake,
+  .glow-ok,
+  .glow-bad,
+  .turn-ring,
+  .reveal-in {
+    animation: none !important;
+  }
+  .btn {
+    transition: none;
+  }
+}
