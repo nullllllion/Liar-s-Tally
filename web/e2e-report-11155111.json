@@ -1,0 +1,35 @@
+{
+  "chainId": 11155111,
+  "game": "0x64e628b91ebDCDa387e2c0D9B5eDEa7A9B5384b4",
+  "human": "0xED5EBa5151B83A17907d8d25818f3540B058A458",
+  "started": "2026-12-12T21:02:48.785Z",
+  "rounds": [
+    {
+      "round": 1,
+      "bid": "2 x 3",
+      "resultHandle": "0x05ee0b4e483772bc62b41ccc3bb8d00c6696ba0066ff0000000000aa36a70000",
+      "verdict": 0,
+      "proofValid": true
+    },
+    {
+      "round": 2,
+      "bid": "1 x 6",
+      "resultHandle": "0xda67d3fbc933cf1c708f1eb814f97688f15a6a2e64ff0000000000aa36a70000",
+      "verdict": 1,
+      "proofValid": true
+    },
+    {
+      "round": 3,
+      "bid": "1 x 3",
+      "resultHandle": "0xa2e69e69d90040087913c5c38cf0e4c5adce785bd7ff0000000000aa36a70000",
+      "verdict": 1,
+      "proofValid": true
+    }
+  ],
+  "tableId": "6",
+  "createTx": "0x30bf031d374655ae100525cbe3b9f909d1038f56430eadfc7a334c6622071e61",
+  "phase": 5,
+  "winner": "0xED5EBa5151B83A17907d8d25818f3540B058A458",
+  "balanceDelta": "10000000",
+  "seconds": 553
+}
