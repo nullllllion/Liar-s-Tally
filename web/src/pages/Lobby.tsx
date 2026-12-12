@@ -95,8 +95,8 @@ function MoreOptions({ me }: { me: Address }) {
     <details className="card w-full p-5 text-left [&_summary]:list-none">
       <summary className="cursor-pointer text-center font-display text-xl font-semibold">More options</summary>
       <div className="mt-5 flex flex-col items-center gap-3">
-        <button className="btn btn-ghost" disabled={!!g.step} onClick={() => g.start({ ...base, maxPlayers: 4, dicePerPlayer: 3 }, 3)}>
-          4 players vs 3 bots
+        <button className="btn btn-ghost" disabled={!!g.step} onClick={() => g.start({ ...base, maxPlayers: 3, dicePerPlayer: 3 }, 2)}>
+          3 players vs 2 bots
         </button>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

@@ -29,7 +29,7 @@ try {
   await page.waitForFunction(() => !document.body.textContent?.includes("Sign permit"), null, { timeout: 30000 })
 
   await page.getByText("More options").click()
-  await page.getByRole("button", { name: "4 players vs 3 bots" }).click()
+  await page.getByRole("button", { name: "3 players vs 2 bots" }).click()
   await page.waitForURL(/#\/table\/\d+/, { timeout: 90000 })
   await page.locator("canvas").waitFor({ timeout: 60000 })
   await page.waitForTimeout(6000)
