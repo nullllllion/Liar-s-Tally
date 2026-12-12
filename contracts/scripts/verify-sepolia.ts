@@ -1,6 +1,4 @@
-// Verifies the Sepolia deployment on Etherscan through hardhat-verify (Etherscan API v2), using the addresses and
-// constructor arguments hardhat-deploy recorded in deployments/sepolia. hardhat-deploy's own etherscan-verify task
-// only speaks the retired v1 API. Already verified contracts are reported and skipped, so reruns are safe.
+// Verifies the Sepolia deployment on Etherscan API v2 with the args in deployments/sepolia. Safe to rerun.
 import hre from "hardhat";
 
 const CONTRACTS = ["ChipFaucet", "DiceTable"] as const;

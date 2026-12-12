@@ -22,7 +22,7 @@ const config: HardhatUserConfig = {
     deployer: 0,
   },
   etherscan: {
-    // A single key selects Etherscan's v2 API, which serves every chain. Per-network keys use the retired v1 API.
+    // One key selects Etherscan API v2.
     apiKey: vars.get("ETHERSCAN_API_KEY", ""),
   },
   gasReporter: {
