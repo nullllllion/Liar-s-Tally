@@ -2,7 +2,7 @@
 //   local:   node scripts/e2e-vs-bot.ts                       (needs the local node, deploy and local keeper)
 //   sepolia: CHAIN_ID=11155111 HUMAN_KEY=0x.. API=https://<app>/api node scripts/e2e-vs-bot.ts
 // Writes a verification report (every round's handles, verdicts and proof checks) to e2e-report-<chain>.json.
-import { createPublicClient, createWalletClient, http, encodeAbiParameters, type Hex } from "viem"
+import { BaseError, ContractFunctionExecutionError, HttpRequestError, TimeoutError, createPublicClient, createWalletClient, http, encodeAbiParameters, type Hex } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 import { ZamaSDK, cleartext, memoryStorage } from "@zama-fhe/sdk"
 import { createConfig } from "@zama-fhe/sdk/viem"
@@ -42,7 +42,9 @@ async function send(address: Hex, abi: readonly unknown[], functionName: string,
   return r
 }
 const post = (path: string, body: unknown) =>
-  fetch(`${API}/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json())
+  fetch(`${API}/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then((r) => r.json())
+    .catch((e: unknown) => ({ ok: false, error: String(e) })) // e.g. a Vercel 504 page
 const table = (id: bigint) => pub.readContract({ address: d.game, abi: diceTableAbi, functionName: "getTable", args: [id] })
 
 async function balance() {
@@ -76,60 +78,100 @@ async function main() {
   log(`seat bots: ${JSON.stringify(await post("seat-bots", { tableId: id.toString(), count: 1 }))}`)
 
   const kms = net.fheChain.kmsContractAddress
-  for (let step = 0; step < 300; step++) {
-    const t = await table(id)
-    const phase = Number(t.phase)
-    if (phase === Phase.Finished || phase === Phase.Cancelled) break
-    if (phase === Phase.PaymentCheck || phase === Phase.Revealing) {
-      // Resolve it ourselves, exactly as the UI does, and check the proof onchain before submitting.
-      const r = await sdk.decryption.decryptPublicValues([t.pending])
-      const ok = await pub.simulateContract({
-        address: kms,
-        abi: kmsVerifierAbi,
-        functionName: "verifyDecryptionEIP712KMSSignatures",
-        args: [[t.pending], r.abiEncodedClearValues, r.decryptionProof],
-      }).then((x) => x.result).catch(() => "unverifiable on this chain")
-      const v = r.clearValues[t.pending]
-      if (phase === Phase.PaymentCheck) {
-        log(`payment check: ${v} (proof valid: ${ok})`)
-        await send(d.game, diceTableAbi, "finalizePayment", [id, Boolean(v), r.decryptionProof]).catch((e) => log(`finalize raced: ${e.shortMessage ?? e}`))
-      } else {
-        const revealed = typeof v === "boolean" ? (v ? 1 : 0) : Number(v)
-        ;(report.rounds as unknown[]).push({ round: t.round, bid: `${t.bidQuantity} x ${t.bidFace}`, resultHandle: t.pending, verdict: revealed, proofValid: ok })
-        log(`challenge: bid ${t.bidQuantity} x ${t.bidFace} -> verdict ${revealed} (proof valid: ${ok})`)
-        await send(d.game, diceTableAbi, "resolve", [id, revealed, r.decryptionProof]).catch((e) => log(`resolve raced: ${e.shortMessage ?? e}`))
-      }
-      continue
-    }
-    if (phase === Phase.Bidding && t.players[Number(t.turn)] === account.address) {
-      const hs = (await pub.readContract({ address: d.game, abi: diceTableAbi, functionName: "diceOf", args: [id, account.address] })) as readonly Hex[]
-      const clear = await sdk.decryption.decryptValues(hs.map((h) => ({ encryptedValue: h, contractAddress: d.game })))
-      const myDice = hs.map((h) => Number(clear[h]) + 1)
-      const dec = decide({
-        myDice,
-        diceInPlay: t.dice.reduce((a, b) => a + Number(b), 0),
-        onesWild: true,
-        current: t.bidQuantity > 0 ? { quantity: t.bidQuantity, face: t.bidFace } : null,
-        level: "easy",
-        rand: Math.random,
-      })
-      log(`my dice ${myDice.join(",")} -> ${dec.kind === "bid" ? `bid ${dec.bid.quantity} x ${dec.bid.face}` : "challenge"}`)
-      if (dec.kind === "bid") await send(d.game, diceTableAbi, "bid", [id, dec.bid.quantity, dec.bid.face])
-      else await send(d.game, diceTableAbi, "challenge", [id])
-      continue
-    }
-    const r = await post("tick", { tableId: id.toString() })
-    if (r.result && r.result !== "waiting for a human") log(`keeper: ${r.result}`)
+  const MAX_STALE_READS = 10
+  let staleReads = 0
+  const retryStale = async (what: string, error: unknown) => {
+    staleReads++
+    if (staleReads >= MAX_STALE_READS) throw error
+    log(`${what}, retry ${staleReads}`)
     await new Promise((res) => setTimeout(res, net.isLocal ? 300 : 3000))
+  }
+  for (let step = 0; step < 300; step++) {
+    try {
+      const t = await table(id)
+      const phase = Number(t.phase)
+      if (phase === Phase.Finished || phase === Phase.Cancelled) break
+      if (phase === Phase.PaymentCheck || phase === Phase.Revealing) {
+        // Resolve it ourselves, exactly as the UI does, and check the proof onchain before submitting.
+        const r = await sdk.decryption.decryptPublicValues([t.pending]).catch((e: unknown) => e as Error)
+        if (r instanceof Error) {
+          await retryStale(`public decryption not ready (${(r as { code?: string }).code ?? r.name})`, r)
+          continue
+        }
+        staleReads = 0
+        const ok = await pub.simulateContract({
+          address: kms,
+          abi: kmsVerifierAbi,
+          functionName: "verifyDecryptionEIP712KMSSignatures",
+          args: [[t.pending], r.abiEncodedClearValues, r.decryptionProof],
+        }).then((x) => x.result).catch(() => "unverifiable on this chain")
+        const v = r.clearValues[t.pending]
+        if (phase === Phase.PaymentCheck) {
+          log(`payment check: ${v} (proof valid: ${ok})`)
+          await send(d.game, diceTableAbi, "finalizePayment", [id, Boolean(v), r.decryptionProof]).catch((e) => log(`finalize raced: ${e.shortMessage ?? e}`))
+        } else {
+          const revealed = typeof v === "boolean" ? (v ? 1 : 0) : Number(v)
+          ;(report.rounds as unknown[]).push({ round: t.round, bid: `${t.bidQuantity} x ${t.bidFace}`, resultHandle: t.pending, verdict: revealed, proofValid: ok })
+          log(`challenge: bid ${t.bidQuantity} x ${t.bidFace} -> verdict ${revealed} (proof valid: ${ok})`)
+          await send(d.game, diceTableAbi, "resolve", [id, revealed, r.decryptionProof]).catch((e) => log(`resolve raced: ${e.shortMessage ?? e}`))
+        }
+        continue
+      }
+      if (phase === Phase.Bidding && t.players[Number(t.turn)] === account.address) {
+        const hs = (await pub.readContract({ address: d.game, abi: diceTableAbi, functionName: "diceOf", args: [id, account.address] })) as readonly Hex[]
+        if (hs.length === 0) {
+          await retryStale("my dice are not visible yet", new Error("diceOf returned no dice on my turn"))
+          continue
+        }
+        const clear = await sdk.decryption.decryptValues(hs.map((h) => ({ encryptedValue: h, contractAddress: d.game }))).catch((e: unknown) => e as Error)
+        if (clear instanceof Error) {
+          await retryStale(`my dice cannot be decrypted yet (${(clear as { code?: string }).code ?? clear.name})`, clear)
+          continue
+        }
+        const myDice = hs.map((h) => Number(clear[h]) + 1)
+        const dec = decide({
+          myDice,
+          diceInPlay: t.dice.reduce((a, b) => a + Number(b), 0),
+          onesWild: true,
+          current: t.bidQuantity > 0 ? { quantity: t.bidQuantity, face: t.bidFace } : null,
+          level: "easy",
+          rand: Math.random,
+        })
+        log(`my dice ${myDice.join(",")} -> ${dec.kind === "bid" ? `bid ${dec.bid.quantity} x ${dec.bid.face}` : "challenge"}`)
+        const move = dec.kind === "bid" ? send(d.game, diceTableAbi, "bid", [id, dec.bid.quantity, dec.bid.face]) : send(d.game, diceTableAbi, "challenge", [id])
+        const sent = await move.catch((e: unknown) => e as Error)
+        // Rejected in simulation: nothing sent, retry. Reverted onchain: fail.
+        if (sent instanceof ContractFunctionExecutionError) {
+          await retryStale(`${dec.kind} rejected in simulation (${sent.shortMessage})`, sent)
+          continue
+        }
+        if (sent instanceof Error) throw sent
+        staleReads = 0
+        continue
+      }
+      const r = await post("tick", { tableId: id.toString() })
+      if (r.result && r.result !== "waiting for a human") log(`keeper: ${r.result}`)
+      await new Promise((res) => setTimeout(res, net.isLocal ? 300 : 3000))
+    } catch (e) {
+      // Network timeout or HTTP error: the outcome is unknown, so re-read the table.
+      if (!(e instanceof BaseError && e.walk((c) => c instanceof TimeoutError || c instanceof HttpRequestError))) throw e
+      await retryStale(`network error (${e.shortMessage})`, e)
+    }
   }
 
   const t = await table(id)
-  const after = await balance()
+  const iWon = t.winner === account.address
+  // The payout lands in the last transaction, so the first balance read may be stale.
+  let after = await balance()
+  for (let i = 1; i < MAX_STALE_READS && after - before !== (iWon ? BUY_IN : -BUY_IN); i++) {
+    log(`balance ${after} not settled yet, retry ${i}`)
+    await new Promise((res) => setTimeout(res, net.isLocal ? 300 : 3000))
+    after = await balance()
+  }
   report.phase = Number(t.phase)
   report.winner = t.winner
   report.balanceDelta = (after - before).toString()
   report.seconds = Math.round((performance.now() - t0) / 1000)
-  const iWon = t.winner === account.address
   log(`finished: winner ${t.winner} (${iWon ? "human" : "bot"}), balance change ${after - before}`)
   if (Number(t.phase) !== Phase.Finished) throw new Error("game did not finish")
   if (after - before !== (iWon ? BUY_IN : -BUY_IN)) throw new Error("unexpected payout")
