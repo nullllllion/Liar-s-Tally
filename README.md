@@ -2,6 +2,8 @@
 
 Liar's Dice where nobody can see your dice. Not the other players, not the bots, not even this website. You play at a 3D table in your browser.
 
+**Play it here: [liar-s-tally.vercel.app](https://liar-s-tally.vercel.app/)** (Sepolia testnet)
+
 > This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
 ## Why it needs encryption
