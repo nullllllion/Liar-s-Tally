@@ -59,7 +59,7 @@
     "chain": "hardhat node --network hardhat --no-deploy",
     "deploy:localhost": "hardhat deploy --network localhost",
     "deploy:sepolia": "hardhat deploy --network sepolia",
-    "verify:sepolia": "hardhat etherscan-verify --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify-sepolia.ts --network sepolia",
     "clean": "rimraf ./artifacts ./cache ./coverage ./types ./coverage.json",
     "export:abi": "node scripts/export-abi.mjs"
   }
