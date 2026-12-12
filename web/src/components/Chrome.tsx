@@ -30,7 +30,8 @@ export function Header() {
           ) : isConnected ? (
             <button className="btn btn-ghost btn-sm num" onClick={() => disconnect()} title="Disconnect">{short(address)}</button>
           ) : (
-            connectors.slice(0, 2).map((c) => (
+            // Hide the generic injected connector when a wallet announced itself (EIP-6963), or MetaMask shows twice.
+            connectors.filter((c) => c.id !== "injected" || !connectors.some((o) => o.type === "injected" && o.id !== "injected")).slice(0, 2).map((c) => (
               <button key={c.uid} className="btn btn-primary btn-sm whitespace-nowrap" disabled={isPending} onClick={() => connect({ connector: c })}>
                 {c.type === "mock" ? "Dev wallet" : "Connect"}
               </button>
