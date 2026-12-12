@@ -1,0 +1,219 @@
+{
+  "address": "0x0f2f343B487aCD6e91CaE088457EdcB2548eA997",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract IMintableERC20",
+          "name": "underlying_",
+          "type": "address"
+        },
+        {
+          "internalType": "contract IConfidentialWrapper",
+          "name": "wrapper_",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount_",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "availableAt",
+          "type": "uint256"
+        }
+      ],
+      "name": "CoolingDown",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Dripped",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "COOLDOWN",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "amount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "drip",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "lastDrip",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "underlying",
+      "outputs": [
+        {
+          "internalType": "contract IMintableERC20",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "wrapper",
+      "outputs": [
+        {
+          "internalType": "contract IConfidentialWrapper",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xf40c6f0f4709057194182f52af5f5b01fac913099bc2f3c8c69b7825a2dd2768",
+  "receipt": {
+    "to": null,
+    "from": "0xED5EBa5151B83A17907d8d25818f3540B058A458",
+    "contractAddress": "0x0f2f343B487aCD6e91CaE088457EdcB2548eA997",
+    "transactionIndex": 166,
+    "gasUsed": "1866547",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000010000000000000000000000000000200000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000400000000000080000000000001000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000010400000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x777f4ac7e589e738f372a37c6d06afac120294b3eb0af9aa9547dcc056bfc777",
+    "transactionHash": "0xf40c6f0f4709057194182f52af5f5b01fac913099bc2f3c8c69b7825a2dd2768",
+    "logs": [
+      {
+        "transactionIndex": 166,
+        "blockNumber": 12324412,
+        "transactionHash": "0xf40c6f0f4709057194182f52af5f5b01fac913099bc2f3c8c69b7825a2dd2768",
+        "address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+        "topics": [
+          "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+          "0x0000000000000000000000000f2f343b487acd6e91cae088457edcb2548ea997",
+          "0x0000000000000000000000004e7b06d78965594eb5ef5414c357ca21e1554491"
+        ],
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "logIndex": 534,
+        "blockHash": "0x777f4ac7e589e738f372a37c6d06afac120294b3eb0af9aa9547dcc056bfc777"
+      }
+    ],
+    "blockNumber": 12324412,
+    "cumulativeGasUsed": "74045886",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+    "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+    "100000000"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "2e75090ea65e8c8a242a4cc951da9bd2",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.27+commit.40a35a09\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"contract IMintableERC20\",\"name\":\"underlying_\",\"type\":\"address\"},{\"internalType\":\"contract IConfidentialWrapper\",\"name\":\"wrapper_\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount_\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"availableAt\",\"type\":\"uint256\"}],\"name\":\"CoolingDown\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Dripped\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"COOLDOWN\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"amount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"drip\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"lastDrip\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"underlying\",\"outputs\":[{\"internalType\":\"contract IMintableERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrapper\",\"outputs\":[{\"internalType\":\"contract IConfidentialWrapper\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Testnet convenience only. Holds no funds between calls.\",\"kind\":\"dev\",\"methods\":{},\"title\":\"ChipFaucet\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"One transaction gives a player confidential test tokens. It mints the public mock underlying (anyone can mint it on Sepolia) to itself and wraps it straight to the caller. This replaces a mint, approve, wrap sequence.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/ChipFaucet.sol\":\"ChipFaucet\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"none\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":800},\"remappings\":[]},\"sources\":{\"contracts/ChipFaucet.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.27;\\n\\ninterface IMintableERC20 {\\n    function mint(address to, uint256 amount) external;\\n    function approve(address spender, uint256 amount) external returns (bool);\\n}\\n\\ninterface IConfidentialWrapper {\\n    function wrap(address to, uint256 amount) external returns (bytes32);\\n}\\n\\n/**\\n * @title ChipFaucet\\n * @notice One transaction gives a player confidential test tokens. It mints the public mock underlying (anyone can\\n * mint it on Sepolia) to itself and wraps it straight to the caller. This replaces a mint, approve, wrap sequence.\\n * @dev Testnet convenience only. Holds no funds between calls.\\n */\\ncontract ChipFaucet {\\n    IMintableERC20 public immutable underlying;\\n    IConfidentialWrapper public immutable wrapper;\\n    uint256 public immutable amount;\\n    uint256 public constant COOLDOWN = 1 hours;\\n\\n    mapping(address account => uint256 timestamp) public lastDrip;\\n\\n    event Dripped(address indexed to, uint256 amount);\\n\\n    error CoolingDown(uint256 availableAt);\\n\\n    constructor(IMintableERC20 underlying_, IConfidentialWrapper wrapper_, uint256 amount_) {\\n        underlying = underlying_;\\n        wrapper = wrapper_;\\n        amount = amount_;\\n        underlying_.approve(address(wrapper_), type(uint256).max);\\n    }\\n\\n    function drip() external {\\n        uint256 last = lastDrip[msg.sender];\\n        if (last != 0 && block.timestamp < last + COOLDOWN) revert CoolingDown(last + COOLDOWN);\\n        lastDrip[msg.sender] = block.timestamp;\\n        underlying.mint(address(this), amount);\\n        wrapper.wrap(msg.sender, amount);\\n        emit Dripped(msg.sender, amount);\\n    }\\n}\\n\",\"keccak256\":\"0x2fdfea58487159eb8405dede46e6a947da54677d2abbe2d367a8e35b27239e4b\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60e060405234801561000f575f5ffd5b5060405161056438038061056483398101604081905261002e916100d0565b6001600160a01b03838116608081905290831660a081905260c083905260405163095ea7b360e01b815260048101919091525f19602482015263095ea7b3906044016020604051808303815f875af115801561008c573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906100b09190610110565b50505050610136565b6001600160a01b03811681146100cd575f5ffd5b50565b5f5f5f606084860312156100e2575f5ffd5b83516100ed816100b9565b60208501519093506100fe816100b9565b80925050604084015190509250925092565b5f60208284031215610120575f5ffd5b8151801515811461012f575f5ffd5b9392505050565b60805160a05160c0516103e36101815f395f818160fc015281816101e20152818161027a015261031a01525f818161012301526102a001525f818160aa015261021001526103e35ff3fe608060405234801561000f575f5ffd5b506004361061006f575f3560e01c8063a2724a4d1161004d578063a2724a4d146100ee578063aa8c217c146100f7578063ac210cc71461011e575f5ffd5b80630935f004146100735780636f307dc3146100a55780639f678cca146100e4575b5f5ffd5b61009261008136600461036d565b5f6020819052908152604090205481565b6040519081526020015b60405180910390f35b6100cc7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b03909116815260200161009c565b6100ec610145565b005b610092610e1081565b6100927f000000000000000000000000000000000000000000000000000000000000000081565b6100cc7f000000000000000000000000000000000000000000000000000000000000000081565b335f90815260208190526040902054801580159061016d575061016a610e108261039a565b42105b156101bc5761017e610e108261039a565b6040517fffada05d0000000000000000000000000000000000000000000000000000000081526004016101b391815260200190565b60405180910390fd5b335f9081526020819052604090819020429055516340c10f1960e01b81523060048201527f000000000000000000000000000000000000000000000000000000000000000060248201526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906340c10f19906044015f604051808303815f87803b158015610251575f5ffd5b505af1158015610263573d5f5f3e3d5ffd5b5050604051635f9bb63d60e11b81523360048201527f000000000000000000000000000000000000000000000000000000000000000060248201527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316925063bf376c7a91506044016020604051808303815f875af11580156102f0573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061031491906103bf565b506040517f0000000000000000000000000000000000000000000000000000000000000000815233907f0daf449977d5acafa35195e10b3eb92f97839892a6653afaba222379b58d8a9b9060200160405180910390a250565b5f6020828403121561037d575f5ffd5b81356001600160a01b0381168114610393575f5ffd5b9392505050565b808201808211156103b957634e487b7160e01b5f52601160045260245ffd5b92915050565b5f602082840312156103cf575f5ffd5b505191905056fea164736f6c634300081b000a",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b506004361061006f575f3560e01c8063a2724a4d1161004d578063a2724a4d146100ee578063aa8c217c146100f7578063ac210cc71461011e575f5ffd5b80630935f004146100735780636f307dc3146100a55780639f678cca146100e4575b5f5ffd5b61009261008136600461036d565b5f6020819052908152604090205481565b6040519081526020015b60405180910390f35b6100cc7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b03909116815260200161009c565b6100ec610145565b005b610092610e1081565b6100927f000000000000000000000000000000000000000000000000000000000000000081565b6100cc7f000000000000000000000000000000000000000000000000000000000000000081565b335f90815260208190526040902054801580159061016d575061016a610e108261039a565b42105b156101bc5761017e610e108261039a565b6040517fffada05d0000000000000000000000000000000000000000000000000000000081526004016101b391815260200190565b60405180910390fd5b335f9081526020819052604090819020429055516340c10f1960e01b81523060048201527f000000000000000000000000000000000000000000000000000000000000000060248201526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906340c10f19906044015f604051808303815f87803b158015610251575f5ffd5b505af1158015610263573d5f5f3e3d5ffd5b5050604051635f9bb63d60e11b81523360048201527f000000000000000000000000000000000000000000000000000000000000000060248201527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316925063bf376c7a91506044016020604051808303815f875af11580156102f0573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061031491906103bf565b506040517f0000000000000000000000000000000000000000000000000000000000000000815233907f0daf449977d5acafa35195e10b3eb92f97839892a6653afaba222379b58d8a9b9060200160405180910390a250565b5f6020828403121561037d575f5ffd5b81356001600160a01b0381168114610393575f5ffd5b9392505050565b808201808211156103b957634e487b7160e01b5f52601160045260245ffd5b92915050565b5f602082840312156103cf575f5ffd5b505191905056fea164736f6c634300081b000a",
+  "devdoc": {
+    "details": "Testnet convenience only. Holds no funds between calls.",
+    "kind": "dev",
+    "methods": {},
+    "title": "ChipFaucet",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "One transaction gives a player confidential test tokens. It mints the public mock underlying (anyone can mint it on Sepolia) to itself and wraps it straight to the caller. This replaces a mint, approve, wrap sequence.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 43287,
+        "contract": "contracts/ChipFaucet.sol:ChipFaucet",
+        "label": "lastDrip",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_mapping(t_address,t_uint256)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
